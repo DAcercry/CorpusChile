@@ -7,7 +7,7 @@
 .layout-horizontal {
   display: grid;
   /* 15% izquierda, 70% centro, 15% derecha */
-  grid-template-columns: 15% 70% 15%;
+  grid-template-columns: 12% 76% 12%;
   min-height: 100vh; /* Ocupa toda la altura de la pantalla */
   width: 100%;
   background-color: #ffffff;
