@@ -23,7 +23,7 @@
 
 /* Separaciones verticales a los costados con alpha 0.1 */
 .sec-izquierda {
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(0, 0, 0, 0.01);
 }
 
 .sec-centro {
@@ -31,5 +31,5 @@
 }
 
 .sec-derecha {
-  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-left: 1px solid rgba(0, 0, 0, 0.01);
 }
