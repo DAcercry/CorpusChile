@@ -1,55 +1,35 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-  * {box-sizing: border-box; margin: 0;padding: 0;}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  /* Contenedor principal de página completa */
-  .layout-vertical {display: grid;
-  grid-template-rows: 15% 70% 15%; 
-  height: 100vh; width: 100%;
-  background-color: #ffffff; }
+.layout-horizontal {
+  display: grid;
+  /* 15% izquierda, 70% centro, 15% derecha */
+  grid-template-columns: 15% 70% 15%;
+  min-height: 100vh; /* Ocupa toda la altura de la pantalla */
+  width: 100%;
+  background-color: #ffffff;
+}
 
-  .seccion {
-    padding: 1.5rem 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
+.seccion {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
-  /* Separación marcada con opacidad (alpha) de 0.1 */
-  .sec-superior {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  }
+/* Separaciones verticales a los costados con alpha 0.1 */
+.sec-izquierda {
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
 
-  .sec-central {
-    overflow-y: auto; /* Permite scroll interno si el contenido supera el 70% */
-  }
+.sec-centro {
+  /* Espacio principal del 70% */
+}
 
-  .sec-inferior {
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-  }
-</style>
-</head>
-<body>
-
-  <main class="layout-vertical">
-    <header class="seccion sec-superior">
-      <p>Sección 1 (15%)</p>
-    </header>
-
-    <section class="seccion sec-central">
-      <h1>Sección 2 (70%)</h1>
-      <p>Contenido principal de la página.</p>
-    </section>
-
-    <footer class="seccion sec-inferior">
-      <p>Sección 3 (15%)</p>
-    </footer>
-  </main>
-
-</body>
-</html>
+.sec-derecha {
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
