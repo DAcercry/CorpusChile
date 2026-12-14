@@ -1,0 +1,66 @@
+/* —— Paleta de colores (Modo Claro) —— */
+:root {
+  --ink: #111827;
+  --ink-soft: #374151;
+  --grey: #6B7280;
+  --grey-line: rgba(0, 0, 0, 0.1);
+  --paper: #FCFCFB;
+  --paper-raised: #FFFFFF;
+  --accent: #003B82;
+  --accent-deep: #002A5C;
+  --accent-soft: #E8F0FE;
+  --editorial: #0F766E;
+  --external: #6B7280;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* —— Paleta de colores (Modo Oscuro) —— */
+html[data-theme="dark"] {
+  --ink: #EDEAF4;
+  --ink-soft: #C9C3DA;
+  --grey: #8B84A3;
+  --grey-line: rgba(255, 255, 255, 0.1);
+  --paper: #15121D;
+  --paper-raised: #1C1826;
+  --accent: #9D6DF0;
+  --accent-deep: #B892F5;
+  --accent-soft: #2A2438;
+  --editorial: #2DD4BF;
+  --external: #9CA3AF;
+}
+
+/* —— Estilos base y tipografía —— */
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-deep);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
