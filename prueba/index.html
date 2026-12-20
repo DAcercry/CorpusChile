@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CorpusChile — Nexo de información pública y memoria documental</title>
   <meta name="description" content="CorpusChile conecta con fuentes oficiales, organiza información pública y permite consultar documentos procesados mediante OCR.">
+ 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,14 +33,10 @@
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
             </span>
             <label class="sr-only" for="qTop">Buscar en el corpus documental de Chile</label>
-            <input type="search" id="qTop" name="q" placeholder="Buscar en el corpus documental de Chile…" autocomplete="off">
-            <button type="button" class="search-clear" id="searchClearTop" title="Limpiar" aria-label="Limpiar">×</button>
-          </form>
         </div>
         <div class="topbar-center">
           <a class="brand" href="./" aria-label="CorpusChile — inicio">
             <span class="brand-mark" id="brandMark">
-              <img src="img/logo.png" alt="CorpusChile" width="34" height="34">
             </span>
             <span class="brand-name">CorpusChile</span>
           </a>
@@ -110,13 +107,6 @@
             de un acceso claro a fuentes oficiales, documentos históricos y recursos institucionales.
             Conecta con el original, organiza lo público y permite consultar textos procesados mediante OCR.
           </p>
-
-          <form class="search-home" action="buscar/" method="get" role="search">
-            <label class="sr-only" for="qHome">Buscar en documentos procesados</label>
-            <input type="search" id="qHome" name="q" placeholder="Buscar en documentos procesados…" autocomplete="off">
-            <button type="submit">Buscar</button>
-          </form>
-          <a class="link-advanced" href="buscar/">Ir al buscador completo →</a>
 
           <div class="results-count" id="resultsCount"></div>
           <div class="doc-grid" id="docGrid"></div>
