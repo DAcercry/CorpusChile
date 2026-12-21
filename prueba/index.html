@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CorpusChile: acceso organizado a fuentes oficiales y memoria documental de Chile.">
+<title>CorpusChile | Información pública y memoria documental</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="layout.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="topbar.js"></script>
+<script defer src="main.js"></script>
+<script defer src="home.js"></script>
+<script defer src="complements.js"></script>
+</head>
+<body>
+<corpus-topbar></corpus-topbar>
+<div class="layout-horizontal">
+<aside class="sec-izquierda" aria-label="Publicidad"><div class="rail-sticky"><div class="ad-placeholder">PUBLICIDAD</div></div></aside>
+<div class="sec-centro">
+<div class="shell" id="shell">
+<main id="contenido">
+<section class="hero" aria-labelledby="heroTitle">
+<div class="clock-badge">CorpusChile · Chile</div>
+<p class="hero-descriptor">Nexo de información pública y memoria documental</p>
+<h1 class="hero-title" id="heroTitle">Un punto de acceso organizado a fuentes oficiales y documentos históricos</h1>
+<p class="intro">CorpusChile nace de la necesidad de disponer, desde la formación en Administración Pública, de un acceso claro a fuentes oficiales, documentos históricos y recursos institucionales. Conecta con el original, organiza lo público y permite consultar textos procesados mediante OCR.</p>
+<form class="search-home" action="buscar/" method="get" role="search"><label class="sr-only" for="qHome">Buscar documentos</label><input id="qHome" name="q" type="search" placeholder="Buscar en documentos procesados…"><button type="submit">Buscar</button></form>
+<a class="link-advanced" href="buscar/">Ir al buscador completo →</a>
+</section>
+<section aria-label="Documentos disponibles"><div class="results-count" id="resultsCount" aria-live="polite"></div><div class="doc-grid" id="docGrid"></div><div class="fulltext-list" id="fulltextList"></div></section>
+<section class="content-banner" aria-label="Artículos y recursos destacados"><div class="content-banner-grid" id="contentBannerGrid"></div></section>
+<section class="section-block"><h2>Colecciones</h2><p class="section-lead">Explora documentos y recursos organizados por tema.</p><div class="col-chips"><a class="col-chip" href="Colecciones/">Colecciones documentales</a><a class="col-chip" href="ministerios/">Ministerios</a><a class="col-chip" href="explorar/">Explorar fuentes</a></div></section>
+<section class="section-block"><h2>Fuentes útiles</h2><div class="guide-list">
+<a class="guide-item" href="https://www.bcn.cl/" target="_blank" rel="noopener noreferrer">Actas del Congreso Nacional · Biblioteca del Congreso Nacional</a>
+<a class="guide-item" href="https://www.diariooficial.interior.gob.cl/" target="_blank" rel="noopener noreferrer">Diario Oficial · Publicaciones oficiales</a>
+<a class="guide-item" href="https://www.pjud.cl/" target="_blank" rel="noopener noreferrer">Poder Judicial de Chile · Jurisprudencia</a>
+<a class="guide-item" href="https://www.ine.gob.cl/" target="_blank" rel="noopener noreferrer">Instituto Nacional de Estadísticas · Estadísticas oficiales</a>
+<a class="guide-item" href="https://www.dipres.gob.cl/" target="_blank" rel="noopener noreferrer">DIPRES · Presupuesto público</a>
+<a class="guide-item" href="https://www.archivonacional.gob.cl/" target="_blank" rel="noopener noreferrer">Archivo Nacional de Chile · Memoria documental</a>
+</div><a class="guide-more" href="explorar/">Ver más →</a></section>
+</main>
+<aside class="panel" id="panel" aria-label="Detalle del documento"><div id="panelInner"><div class="panel-placeholder">Selecciona un documento para consultar sus detalles y su trazabilidad.</div></div></aside>
+</div>
+<footer class="site-footer"><div class="footer-inner"><strong class="footer-brand">CorpusChile</strong><p class="footer-copy">Prototipo · Los textos OCR no sustituyen al documento oficial. <a href="transparencia/">Transparencia</a></p></div></footer>
+</div>
+<aside class="sec-derecha" aria-label="Espacio lateral"><div class="rail-sticky"></div></aside>
+</div>
+</body>
+</html>
