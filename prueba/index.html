@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorpusChile — Nexo de información pública y memoria documental</title>
+  <meta name="description" content="CorpusChile conecta con fuentes oficiales, organiza información pública y permite consultar documentos procesados mediante OCR.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Base modular (5 archivos) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+  <!-- Topbar reutilizable: una sola definición en js/topbar.js -->
+  <corpus-topbar></corpus-topbar>
+
+  <nav class="nav-mobile" id="navMobile" aria-label="Menú móvil">
+    <a href="./" aria-current="page">Inicio</a>
+    <a href="explorar/">Explorar</a>
+    <a href="actualidad/">Actualidad</a>
+    <a href="Colecciones/">Colecciones</a>
+    <a href="ministerios/">Ministerios</a>
+    <a href="Que_Necesito/">¿Qué necesito?</a>
+    <a href="buscar/?ambito=tramites">Trámites</a>
+    <a href="guia-didactica/">Guía Didáctica</a>
+    <a href="buscar/">Buscar</a>
+    <a href="transparencia/">Transparencia</a>
+    <a href="acerca/">Acerca de</a>
+    <a href="cuenta/">Cuenta</a>
+  </nav>
+
+  <!-- Layout escritorio: 13% | 74% | 13% -->
+  <div class="layout-horizontal">
+
+    <!-- Costado izquierdo 13% -->
+    <aside class="seccion sec-izquierda" aria-label="Espacio lateral izquierdo">
+      <!-- Disponible para publicidad, filtros o widgets de escritorio -->
+    </aside>
+
+    <!-- Centro 74% -->
+    <div class="seccion sec-centro">
+      <div class="shell" id="shell">
+        <main>
+          <p class="hero-descriptor">Nexo de información pública y memoria documental</p>
+          <h1 class="hero-title">Un punto de acceso organizado a fuentes oficiales y documentos históricos</h1>
+          <p class="intro">
+            CorpusChile nace de la necesidad de disponer, desde la formación en Administración Pública,
+            de un acceso claro a fuentes oficiales, documentos históricos y recursos institucionales.
+            Conecta con el original, organiza lo público y permite consultar textos procesados mediante OCR.
+          </p>
+
+          <form class="search-home" action="buscar/" method="get" role="search">
+            <label class="sr-only" for="qHome">Buscar en documentos procesados</label>
+            <input type="search" id="qHome" name="q" placeholder="Buscar en documentos procesados…" autocomplete="off">
+            <button type="submit">Buscar</button>
+          </form>
+          <a class="link-advanced" href="buscar/">Ir al buscador completo →</a>
+
+          <div class="results-count" id="resultsCount"></div>
+          <div class="doc-grid" id="docGrid"></div>
+          <div class="fulltext-list" id="fulltextList"></div>
+
+          <!-- Banner (render por complements.js; admin oculto) -->
+          <section class="content-banner" id="contentBanner" aria-label="Contenidos destacados">
+            <div class="content-banner-grid" id="contentBannerGrid"></div>
+          </section>
+
+          <section class="section-block" aria-labelledby="necesito-title">
+            <h2 id="necesito-title">¿Qué necesito?</h2>
+            <p class="section-lead">
+              Acceso rápido a trámites, certificados y beneficios del Estado a partir de información pública de ChileAtiende.
+            </p>
+            <div class="col-chips">
+              <a class="col-chip" href="%C2%BFQue_Necesito%/">Ver todos los trámites</a>
+              <a class="col-chip" href="buscar/?q=certificado">Certificados</a>
+              <a class="col-chip" href="buscar/?q=bono">Bonos y beneficios</a>
+              <a class="col-chip" href="buscar/?q=jubilaci%C3%B3n">Jubilación</a>
+              <a class="col-chip" href="buscar/?q=beca">Becas y créditos</a>
+              <a class="col-chip" href="buscar/?q=salud">Salud</a>
+              <a class="col-chip" href="buscar/?q=vivienda">Vivienda</a>
+            </div>
+            <a class="guide-more" href="%C2%BFQue_Necesito%/">Ir a ¿Qué necesito? →</a>
+          </section>
+
+          <section class="section-block" aria-labelledby="tramites-title">
+            <h2 id="tramites-title">Trámites y beneficios del Estado</h2>
+            <div class="guide-list">
+              <a class="guide-item" href="buscar/?q=certificados">Certificados</a>
+              <a class="guide-item" href="buscar/?q=bonos+beneficios">Bonos y beneficios del Estado</a>
+              <a class="guide-item" href="buscar/?q=jubilaci%C3%B3n">Jubilación</a>
+              <a class="guide-item" href="buscar/?q=becas+cr%C3%A9ditos">Becas y créditos</a>
+              <a class="guide-item" href="buscar/?q=discapacidad">Discapacidad</a>
+              <a class="guide-item" href="buscar/?q=trabajo+cesant%C3%ADa">Trabajo y cesantía</a>
+              <a class="guide-item" href="buscar/?q=familia">Pareja y familia</a>
+              <a class="guide-item" href="buscar/?q=emprendimiento">Emprendimiento e innovación</a>
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="col-title">
+            <h2 id="col-title">Colecciones destacadas</h2>
+            <div class="col-chips">
+              <a class="col-chip" href="colecciones/">1990 <span>· 12 meses</span></a>
+              <a class="col-chip" href="colecciones/">1995 <span>· 12 meses</span></a>
+              <a class="col-chip" href="colecciones/">2000 <span>· 12 meses</span></a>
+              <a class="col-chip" href="colecciones/">2005 <span>· 12 meses</span></a>
+              <a class="col-chip" href="colecciones/">2010 <span>· 12 meses</span></a>
+              <a class="col-chip" href="colecciones/">2020 <span>· 12 meses</span></a>
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="guia-title">
+            <h2 id="guia-title">Fuentes útiles</h2>
+            <div class="guide-list">
+              <a class="guide-item" href="https://www.bcn.cl/" target="_blank" rel="noopener">Actas del Congreso Nacional — Biblioteca del Congreso Nacional</a>
+              <a class="guide-item" href="https://www.diariooficial.interior.gob.cl/" target="_blank" rel="noopener">Diario Oficial — normas publicadas hoy</a>
+              <a class="guide-item" href="https://www.pjud.cl/" target="_blank" rel="noopener">Fallos de la Corte Suprema — Poder Judicial de Chile</a>
+              <a class="guide-item" href="https://www.ine.cl/" target="_blank" rel="noopener">Informes del INE — estadísticas oficiales</a>
+              <a class="guide-item" href="https://www.bcn.cl/leychile/consulta/buscador_tratados" target="_blank" rel="noopener">Convenios internacionales suscritos por Chile — buscador de tratados</a>
+              <a class="guide-item" href="https://www.dipres.gob.cl/" target="_blank" rel="noopener">Presupuesto público — ejecución por ministerio (DIPRES)</a>
+              <a class="guide-item" href="https://www.archivonacional.gob.cl/" target="_blank" rel="noopener">Archivo histórico — Archivo Nacional de Chile</a>
+              <a class="guide-item" href="https://www.bcn.cl/siit" target="_blank" rel="noopener">Mapas y catastros — Sistema Nacional de Información Territorial</a>
+            </div>
+            <a class="guide-more" href="guia-didactica/">Ver más →</a>
+          </section>
+        </main>
+
+        <aside class="panel" id="panel" aria-label="Detalle del documento">
+          <div class="panel-inner" id="panelInner">
+            <div class="panel-placeholder">Selecciona un documento para ver el detalle, la trazabilidad y el acceso al original.</div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-brand">CorpusChile</div>
+          <p class="footer-copy">Prototipo · Los textos OCR no sustituyen al documento oficial. <a href="transparencia/">Transparencia</a></p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Costado derecho 13% -->
+    <aside class="seccion sec-derecha" aria-label="Espacio lateral derecho">
+      <!-- Disponible para publicidad u otros widgets de escritorio -->
+    </aside>
+
+  </div>
+
+  <!-- 5 módulos base + contenido de portada -->
+  <script src="js/topbar.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/complements.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
