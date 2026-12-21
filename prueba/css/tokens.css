@@ -1,89 +1,46 @@
-/* 1/5 — tokens.css: diseño (colores, tipografía, tema) */
 :root {
-  --ink: #111827;
-  --ink-soft: #374151;
-  --grey: #6B7280;
-  --grey-line: #D8DCE3;
-  --paper: #FCFCFB;
-  --paper-raised: #FFFFFF;
-  --accent: #003B82;
-  --accent-deep: #002A5C;
-  --accent-soft: #E8F0FE;
-  --editorial: #0F766E;
-  --external: #6B7280;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-  --ok: #166534;
-  --err: #991b1b;
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface-alt: #f1efe9;
+  --ink: #18181b;
+  --grey: #52525b;
+  --grey-light: #a1a1aa;
+  --border: #e4e2dc;
+  --accent: #1d3557;       /* Azul institucional sobrio */
+  --accent-soft: #e8eef5;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --topbar-h: 60px;
 }
 
-html[data-theme="dark"] {
-  --ink: #EDEAF4;
-  --ink-soft: #C9C3DA;
-  --grey: #8B84A3;
-  --grey-line: #322C42;
-  --paper: #15121D;
-  --paper-raised: #1C1826;
-  --accent: #9D6DF0;
-  --accent-deep: #B892F5;
-  --accent-soft: #2A2438;
-  --editorial: #2DD4BF;
-  --external: #9CA3AF;
+[data-theme="dark"] {
+  --bg: #121214;
+  --surface: #1a1a1e;
+  --surface-alt: #232329;
+  --ink: #f4f4f5;
+  --grey: #a1a1aa;
+  --grey-light: #71717a;
+  --border: #2e2e36;
+  --accent: #7aa2d6;
+  --accent-soft: #1e293b;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
-
-html {
-  background: var(--paper);
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: var(--sans);
+  background: var(--bg);
   color: var(--ink);
-  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 15px;
   line-height: 1.55;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 600;
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover {
-  color: var(--accent-deep);
-  text-decoration: underline;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+  -webkit-font-smoothing: antialiased;
 }
 
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
+  width: 1px; height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
+
