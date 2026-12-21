@@ -1,0 +1,114 @@
+/* Grilla principal: 13% izquierda | 74% centro | 13% derecha */
+.layout-horizontal {
+  display: grid;
+  grid-template-columns: 13% 74% 13%;
+  min-height: calc(100vh - var(--topbar-h));
+  width: 100%;
+}
+
+/* Carriles laterales (13% cada uno) */
+.sec-izquierda,
+.sec-derecha {
+  padding: 20px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.sec-derecha {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+.rail-sticky {
+  position: sticky;
+  top: calc(var(--topbar-h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Columna central (74%) */
+.sec-centro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Evita desbordes en grid */
+}
+
+/* División interna del 74%: Contenido + Área de visualización del recurso */
+.shell {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  padding: 28px 32px;
+  flex: 1;
+  align-items: start;
+}
+
+/* Cuando se selecciona un recurso, el visor toma más protagonismo */
+.shell.panel-open {
+  grid-template-columns: 1.15fr 1fr;
+}
+
+main {
+  min-width: 0;
+}
+
+/* Área dedicada para ver el recurso seleccionado */
+.panel {
+  position: sticky;
+  top: calc(var(--topbar-h) + 20px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  max-height: calc(100vh - var(--topbar-h) - 40px);
+  overflow-y: auto;
+}
+
+/* Footer dentro del 74% */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 32px;
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Responsivo: en tablets/móviles colapsa los 13% laterales */
+@media (max-width: 1100px) {
+  .layout-horizontal {
+    grid-template-columns: 1fr;
+  }
+  .sec-izquierda,
+  .sec-derecha {
+    display: none;
+  }
+  .shell,
+  .shell.panel-open {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* Ajustes para una portada amplia y un panel de detalle bajo demanda. */
+corpus-topbar { display:block; position:sticky; top:0; z-index:60; }
+.layout-horizontal { grid-template-columns:minmax(110px,13%) minmax(0,74%) minmax(110px,13%); }
+.shell { grid-template-columns:minmax(0,1fr); max-width:1100px; margin-inline:auto; width:100%; }
+.shell.panel-open { grid-template-columns:minmax(0,1fr) minmax(280px,340px); }
+.panel { display:none; } .shell.panel-open .panel { display:block; }
+main { min-width:0; }
+@media(max-width:1100px) { .layout-horizontal {grid-template-columns:minmax(0,1fr);} .shell.panel-open {grid-template-columns:minmax(0,1fr);} .shell.panel-open .panel {position:static;max-height:none;} }
+@media(max-width:520px) { .shell {padding:20px 16px;} .site-footer {padding:18px 16px;} }
