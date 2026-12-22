@@ -6,10 +6,10 @@
   --grey: #52525b;
   --grey-light: #a1a1aa;
   --border: #e4e2dc;
-  --accent: #7543c9;       /* Azul institucional sobrio */
+  --accent: #521dad;       /* Azul institucional sobrio */
   --accent-soft: #f0eafa;
   --serif: 'Source Serif 4', Georgia, serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, times-new-roman;
   --topbar-h: 60px;
 }
 
@@ -21,7 +21,7 @@
   --grey: #a1a1aa;
   --grey-light: #71717a;
   --border: #393047;
-  --accent: #a675ff;
+  --accent: #a21694;
   --accent-soft: #1e293b;
 }
 
