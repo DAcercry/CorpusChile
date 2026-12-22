@@ -34,8 +34,8 @@ class CorpusTopbar extends HTMLElement {
         </div>
       </header>
 
-      <nav class="nav-drawer" id="navMobile" aria-label="Navegación principal">
-        <a href="${base}" aria-current="page">Inicio</a>
+    <nav class="nav-drawer" id="navMobile" aria-label="Navegación principal">
+        <a href="${base}">Inicio</a>
         <a href="${base}explorar/">Explorar</a>
         <a href="${base}actualidad/">Actualidad</a>
         <a href="${base}Colecciones/">Colecciones</a>
@@ -49,6 +49,62 @@ class CorpusTopbar extends HTMLElement {
         <a href="${base}cuenta/">Cuenta</a>
       </nav>
     `;
+
+    this._updateActiveNav = () => {
+      const normPath = (p) => decodeURI(p).replace(/\/+$/, "").toLowerCase() || "/";
+      const current = new URL(window.location.href);
+      const curPath = normPath(current.pathname);
+      const curAmbito = current.searchParams.get("ambito");
+
+      const links = Array.from(this.querySelectorAll("#navMobile a"));
+      let matched = null;
+      let bestScore = -1;
+
+      for (const link of links) {
+        link.removeAttribute("aria-current");
+        link.classList.remove("is-active");
+
+        const target = new URL(link.getAttribute("href"), window.location.origin);
+        const tgtPath = normPath(target.pathname);
+        const tgtAmbito = target.searchParams.get("ambito");
+
+        // Evita que "Buscar" (/buscar/) gane cuando estás en "Trámites" (/buscar/?ambito=tramites)
+        if (tgtAmbito && tgtAmbito !== curAmbito) continue;
+
+        let score = -1;
+        if (curPath === tgtPath) {
+          score = tgtAmbito ? 3 : 2;
+        } else if (tgtPath !== "/" && curPath.startsWith(`${tgtPath}/`)) {
+          score = 1;
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          matched = link;
+        }
+      }
+
+      if (matched) {
+        matched.setAttribute("aria-current", "page");
+        matched.classList.add("is-active");
+      }
+    };
+
+    this._updateActiveNav();
+    window.addEventListener("popstate", this._updateActiveNav);
+    window.addEventListener("hashchange", this._updateActiveNav);
+
+    // Marca al instante cuando haces clic antes de cambiar de pestaña o vista
+    this.querySelector("#navMobile").addEventListener("click", (e) => {
+      const clicked = e.target.closest("a");
+      if (!clicked) return;
+      this.querySelectorAll("#navMobile a").forEach((a) => {
+        a.removeAttribute("aria-current");
+        a.classList.remove("is-active");
+      });
+      clicked.setAttribute("aria-current", "page");
+      clicked.classList.add("is-active");
+    });
 
     // Estado de scroll para resaltar suavemente la barra al bajar
     this._onScroll = () => {
