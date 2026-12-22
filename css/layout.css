@@ -1,0 +1,174 @@
+/* Grilla principal: 13% izquierda | 74% centro | 13% derecha */
+.layout-horizontal {
+  display: grid;
+  grid-template-columns: minmax(110px, 13%) minmax(0, 74%) minmax(110px, 13%);
+  min-height: calc(100vh - var(--topbar-h));
+  width: 100%;
+  transition: grid-template-columns 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+corpus-topbar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+/* Carriles laterales (13% cada uno) */
+.sec-izquierda,
+.sec-derecha {
+  padding: 20px 12px;
+  border-right: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.sec-derecha {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
+.rail-sticky {
+  position: sticky;
+  top: calc(var(--topbar-h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Columna central (74%) */
+.sec-centro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* División interna del 74% con columna del panel animable */
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0fr;
+  gap: 0;
+  padding: 28px 32px;
+  flex: 1;
+  align-items: start;
+  max-width: 1100px;
+  margin-inline: auto;
+  width: 100%;
+  transition:
+    grid-template-columns 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    gap 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Al abrir el panel, la segunda pista pasa de 0fr a 340px */
+.shell.panel-open {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 28px;
+}
+
+main {
+  min-width: 0;
+}
+
+/* Panel oculto sin display:none para que anime al abrir y cerrar */
+.panel {
+  position: sticky;
+  top: calc(var(--topbar-h) + 20px);
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  max-height: calc(100vh - var(--topbar-h) - 40px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(16px);
+  visibility: hidden;
+  pointer-events: none;
+  border-color: transparent;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    visibility 0s linear 0.35s;
+}
+
+.shell.panel-open .panel {
+  padding: 20px;
+  overflow-y: auto;
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  border-color: var(--border);
+  transition:
+    opacity 0.28s ease 0.06s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    visibility 0s linear 0s;
+}
+
+/* Footer dentro del 74% */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 18px 32px;
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Responsivo: en tablets/móviles el panel entra verticalmente */
+@media (max-width: 1100px) {
+  .layout-horizontal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec-izquierda,
+  .sec-derecha {
+    display: none;
+  }
+  .shell,
+  .shell.panel-open {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+  .shell.panel-open {
+    gap: 20px;
+  }
+  .panel {
+    position: static;
+    max-height: 0;
+    transform: translateY(12px);
+  }
+  .shell.panel-open .panel {
+    max-height: 1200px;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .shell {
+    padding: 20px 16px;
+  }
+  .site-footer {
+    padding: 18px 16px;
+  }
+}
+
+/* Respeta a usuarios que desactivan animaciones en el sistema */
+@media (prefers-reduced-motion: reduce) {
+  .layout-horizontal,
+  .shell,
+  .panel,
+  .shell.panel-open .panel {
+    transition: none;
+  }
+}
