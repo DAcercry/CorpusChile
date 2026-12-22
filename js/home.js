@@ -1,3 +1,6 @@
+/* home.js — documentos de ejemplo + panel de detalle + filtro en vivo
+   El reloj vive en complements.js (oculto).
+*/
 (function () {
   const DOCS = [
     {
@@ -9,11 +12,12 @@
       source: "Diario Oficial",
       author: "Ministerio de Transportes",
       excerpt: "Establece normas técnicas para señalización y demarcación de vías urbanas y rurales.",
-      content: "Artículo 1°.- Las municipalidades deberán implementar señalética reflectante en un plazo de 18 meses.\n\nArtículo 2°.- Se prohíbe el uso de publicidad en semáforos y señales de tránsito oficiales.\n\nArtículo 3°.- La fiscalización corresponderá a Carabineros e inspectores municipales.",
+      content:
+        "Artículo 1°.- Las municipalidades deberán implementar señalética reflectante en un plazo de 18 meses.\n\nArtículo 2°.- Se prohíbe el uso de publicidad en semáforos y señales de tránsito oficiales.\n\nArtículo 3°.- La fiscalización corresponderá a Carabineros e inspectores municipales.",
       pages: 12,
       ocr: "procesado",
       humanReview: false,
-      urlOriginal: "https://www.diariooficial.interior.gob.cl/"
+      urlOriginal: "https://www.diariooficial.interior.gob.cl/",
     },
     {
       id: 2,
@@ -24,11 +28,12 @@
       source: "Biblioteca del Congreso Nacional",
       author: "Congreso Nacional",
       excerpt: "Crea el Sistema de Garantías y Protección Integral de los Derechos de la Niñez y Adolescencia.",
-      content: "La presente ley tiene por objeto la creación del Sistema de Garantías y Protección Integral de los Derechos de la Niñez y Adolescencia.\n\nPrincipios: interés superior del niño, autonomía progresiva, no discriminación.",
+      content:
+        "La presente ley tiene por objeto la creación del Sistema de Garantías y Protección Integral de los Derechos de la Niñez y Adolescencia.\n\nPrincipios: interés superior del niño, autonomía progresiva, no discriminación.",
       pages: 48,
       ocr: "procesado",
       humanReview: false,
-      urlOriginal: "https://www.bcn.cl/leychile"
+      urlOriginal: "https://www.bcn.cl/leychile",
     },
     {
       id: 3,
@@ -43,7 +48,7 @@
       pages: 6,
       ocr: "procesado",
       humanReview: true,
-      urlOriginal: "#"
+      urlOriginal: "#",
     },
     {
       id: 4,
@@ -54,11 +59,12 @@
       source: "UAF",
       author: "Unidad de Análisis Financiero",
       excerpt: "Actualiza obligaciones de debida diligencia y reporte de operaciones sospechosas.",
-      content: "Las entidades obligadas deberán implementar monitoreo continuo y reportar dentro de 24 horas operaciones sospechosas.",
+      content:
+        "Las entidades obligadas deberán implementar monitoreo continuo y reportar dentro de 24 horas operaciones sospechosas.",
       pages: 22,
       ocr: "procesado",
       humanReview: false,
-      urlOriginal: "#"
+      urlOriginal: "#",
     },
     {
       id: 5,
@@ -73,7 +79,7 @@
       pages: 35,
       ocr: "procesado",
       humanReview: false,
-      urlOriginal: "#"
+      urlOriginal: "#",
     },
     {
       id: 6,
@@ -88,8 +94,8 @@
       pages: 8,
       ocr: "procesado",
       humanReview: false,
-      urlOriginal: "#"
-    }
+      urlOriginal: "#",
+    },
   ];
 
   function fichasFor(pages) {
@@ -106,23 +112,6 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Clock Santiago
-  function updateClock() {
-    const el = document.getElementById("clockBadge");
-    if (!el) return;
-    const now = new Date();
-    const opts = {
-      timeZone: "America/Santiago",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    };
-    el.textContent = now.toLocaleTimeString("es-CL", opts) + " · Santiago";
-  }
-  setInterval(updateClock, 1000);
-  updateClock();
-
   const grid = document.getElementById("docGrid");
   const countEl = document.getElementById("resultsCount");
   const fulltextList = document.getElementById("fulltextList");
@@ -131,16 +120,20 @@
 
   function renderCards(docs) {
     if (!grid) return;
-    countEl.innerHTML = docs.length
-      ? `<strong>${docs.length}</strong> documento${docs.length !== 1 ? "s" : ""}`
-      : "";
+    if (countEl) {
+      countEl.innerHTML = docs.length
+        ? `<strong>${docs.length}</strong> documento${docs.length !== 1 ? "s" : ""}`
+        : "";
+    }
 
     if (!docs.length) {
       grid.innerHTML = `<div class="no-results">No se encontraron documentos.</div>`;
       return;
     }
 
-    grid.innerHTML = docs.map((d, i) => `
+    grid.innerHTML = docs
+      .map(
+        (d, i) => `
       <article class="doc-card${i === 0 ? " tall" : ""}" data-id="${d.id}" tabindex="0" role="button">
         <div class="doc-header">
           <span class="doc-number">${escapeHtml(d.number)}</span>
@@ -154,11 +147,13 @@
           </div>
         </div>
       </article>
-    `).join("");
+    `
+      )
+      .join("");
 
-    grid.querySelectorAll(".doc-card").forEach(card => {
+    grid.querySelectorAll(".doc-card").forEach((card) => {
       card.addEventListener("click", () => openPanel(card.dataset.id));
-      card.addEventListener("keydown", e => {
+      card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openPanel(card.dataset.id);
@@ -168,10 +163,10 @@
   }
 
   function openPanel(id) {
-    const doc = DOCS.find(d => d.id == id);
+    const doc = DOCS.find((d) => d.id == id);
     if (!doc || !panelInner || !shell) return;
 
-    grid.querySelectorAll(".doc-card").forEach(c => {
+    grid.querySelectorAll(".doc-card").forEach((c) => {
       c.classList.toggle("active", c.dataset.id == id);
     });
 
@@ -190,9 +185,11 @@
       </div>
       <p class="panel-desc">${escapeHtml(doc.content)}</p>
       <div class="panel-trace">
-        <strong>Documento original:</strong> ${doc.urlOriginal && doc.urlOriginal !== "#"
-          ? `<a href="${escapeHtml(doc.urlOriginal)}" target="_blank" rel="noopener">fuente oficial</a>`
-          : "copia digital / no enlazada"}<br>
+        <strong>Documento original:</strong> ${
+          doc.urlOriginal && doc.urlOriginal !== "#"
+            ? `<a href="${escapeHtml(doc.urlOriginal)}" target="_blank" rel="noopener">fuente oficial</a>`
+            : "copia digital / no enlazada"
+        }<br>
         <strong>Texto consultable:</strong> generado mediante OCR por CorpusChile<br>
         <strong>Metadatos:</strong> elaborados por CorpusChile<br>
         <strong>Revisión humana:</strong> ${doc.humanReview ? "Sí" : "No"}<br>
@@ -207,13 +204,12 @@
 
   function closePanel() {
     if (shell) shell.classList.remove("panel-open");
-    if (grid) grid.querySelectorAll(".doc-card").forEach(c => c.classList.remove("active"));
+    if (grid) grid.querySelectorAll(".doc-card").forEach((c) => c.classList.remove("active"));
     if (panelInner) {
       panelInner.innerHTML = `<div class="panel-placeholder">Selecciona un documento para ver el detalle, la trazabilidad y el acceso al original.</div>`;
     }
   }
 
-  // Live filter on home search (optional demo)
   const qHome = document.getElementById("qHome");
   if (qHome) {
     let t = null;
@@ -223,34 +219,42 @@
         const q = qHome.value.trim().toLowerCase();
         if (!q) {
           renderCards(DOCS);
-          fulltextList.innerHTML = "";
+          if (fulltextList) fulltextList.innerHTML = "";
           return;
         }
-        const filtered = DOCS.filter(d =>
-          d.title.toLowerCase().includes(q) ||
-          d.excerpt.toLowerCase().includes(q) ||
-          d.content.toLowerCase().includes(q) ||
-          d.number.toLowerCase().includes(q) ||
-          d.author.toLowerCase().includes(q)
+        const filtered = DOCS.filter(
+          (d) =>
+            d.title.toLowerCase().includes(q) ||
+            d.excerpt.toLowerCase().includes(q) ||
+            d.content.toLowerCase().includes(q) ||
+            d.number.toLowerCase().includes(q) ||
+            d.author.toLowerCase().includes(q)
         );
         renderCards(filtered);
-        if (filtered.length) {
-          fulltextList.innerHTML = `
-            <div style="font-size:11px;color:var(--grey);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Coincidencias</div>
-            ${filtered.slice(0, 4).map(d => `
-              <div class="fulltext-item">
-                <span class="fulltext-title" data-id="${d.id}">${escapeHtml(d.number)} — ${escapeHtml(d.title)}</span>
-                <span class="fulltext-count">${escapeHtml(d.author)} · ${escapeHtml(d.date)}</span>
-                <ul class="fulltext-snippets"><li>…${escapeHtml(d.excerpt.slice(0, 100))}…</li></ul>
-              </div>
-            `).join("")}
-            <a class="fulltext-more-link" href="buscar/?q=${encodeURIComponent(q)}">Ver todos en el buscador completo →</a>
-          `;
-          fulltextList.querySelectorAll(".fulltext-title").forEach(el => {
-            el.addEventListener("click", () => openPanel(el.getAttribute("data-id")));
-          });
-        } else {
-          fulltextList.innerHTML = "";
+        if (fulltextList) {
+          if (filtered.length) {
+            fulltextList.innerHTML = `
+              <div style="font-size:11px;color:var(--grey);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Coincidencias</div>
+              ${filtered
+                .slice(0, 4)
+                .map(
+                  (d) => `
+                <div class="fulltext-item">
+                  <span class="fulltext-title" data-id="${d.id}">${escapeHtml(d.number)} — ${escapeHtml(d.title)}</span>
+                  <span class="fulltext-count">${escapeHtml(d.author)} · ${escapeHtml(d.date)}</span>
+                  <ul class="fulltext-snippets"><li>…${escapeHtml(d.excerpt.slice(0, 100))}…</li></ul>
+                </div>
+              `
+                )
+                .join("")}
+              <a class="fulltext-more-link" href="buscar/?q=${encodeURIComponent(q)}">Ver todos en el buscador completo →</a>
+            `;
+            fulltextList.querySelectorAll(".fulltext-title").forEach((el) => {
+              el.addEventListener("click", () => openPanel(el.getAttribute("data-id")));
+            });
+          } else {
+            fulltextList.innerHTML = "";
+          }
         }
       }, 180);
     });
