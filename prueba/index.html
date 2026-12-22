@@ -28,6 +28,36 @@
 <p class="intro">CorpusChile nace de la necesidad de disponer, desde la formación en Administración Pública, de un acceso claro a fuentes oficiales, documentos históricos y recursos institucionales. Conecta con el original, organiza lo público y permite consultar textos procesados mediante OCR.</p>
 <form class="search-home" action="buscar/" method="get" role="search"><label class="sr-only" for="qHome">Buscar documentos</label><input id="qHome" name="q" type="search" placeholder="Buscar en documentos procesados…"><button type="submit">Buscar</button></form>
 <a class="link-advanced" href="buscar/">Ir al buscador completo →</a>
+
+<!-- Banner de contenido (3 paneles) -->
+<section class="content-banner" id="contentBanner" aria-label="Contenidos destacados">
+<div class="content-banner-grid" id="contentBannerGrid">
+<!-- se rellena por JS -->
+</div>
+<button type="button" class="banner-master-btn" id="bannerMasterBtn" title="Administrar enlaces" aria-label="Administrar enlaces del banner">⚙</button>
+</section>
+
+<!-- Panel admin (protegido) -->
+<div class="banner-admin" id="bannerAdmin" hidden>
+<div class="banner-admin-card">
+<div class="banner-admin-head">
+<strong>Enlaces del banner</strong>
+<button type="button" class="banner-admin-close" id="bannerAdminClose" aria-label="Cerrar">×</button>
+</div>
+<div id="bannerAdminAuth">
+<p class="banner-admin-hint">Introduce la clave para editar los tres enlaces.</p>
+<input type="password" id="bannerAdminPass" placeholder="Clave" autocomplete="off">
+<button type="button" class="btn-primary-sm" id="bannerAdminUnlock">Desbloquear</button>
+<p class="banner-admin-error" id="bannerAdminError" hidden>Clave incorrecta</p>
+</div>
+<div id="bannerAdminForm" hidden>
+<div class="banner-admin-fields" id="bannerAdminFields"></div>
+<button type="button" class="btn-primary-sm" id="bannerAdminSave">Guardar</button>
+</div>
+</div>
+</div>
+
+
 </section>
 <section aria-label="Documentos disponibles"><div class="results-count" id="resultsCount" aria-live="polite"></div><div class="doc-grid" id="docGrid"></div><div class="fulltext-list" id="fulltextList"></div></section>
 <section class="content-banner" aria-label="Artículos y recursos destacados"><div class="content-banner-grid" id="contentBannerGrid"></div></section>
