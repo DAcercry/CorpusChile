@@ -182,23 +182,25 @@
       }) + " · Santiago";
   }
 
-  // Atajo: @ y luego ArrowUp
-  let awaitingUp = false;
+ // Atajo: ↑, →, ↓, ←
+  const seq = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"];
+  let seqStep = 0;
   let awaitTimer = null;
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "@" || (e.key === "2" && e.shiftKey)) {
-      awaitingUp = true;
+    if (e.target.matches("input, textarea, select, [contenteditable]")) return;
+
+    if (e.key === seq[seqStep]) {
+      seqStep++;
       clearTimeout(awaitTimer);
-      awaitTimer = setTimeout(() => {
-        awaitingUp = false;
-      }, 1500);
-      return;
-    }
-    if (awaitingUp && e.key === "ArrowUp") {
+      if (seqStep < seq.length) {
+        awaitTimer = setTimeout(() => {
+          seqStep = 0;
+        }, 1500);
+        return;
+      }
       e.preventDefault();
-      awaitingUp = false;
-      clearTimeout(awaitTimer);
+      seqStep = 0;
       const panel = ensurePanel();
       panel.classList.toggle("open");
       if (panel.classList.contains("open")) {
@@ -206,6 +208,15 @@
         const pass = document.getElementById("complementsPass");
         if (pass) pass.focus();
       }
+      return;
+    }
+
+    seqStep = e.key === seq[0] ? 1 : 0;
+    clearTimeout(awaitTimer);
+    if (seqStep === 1) {
+      awaitTimer = setTimeout(() => {
+        seqStep = 0;
+      }, 1500);
     }
   });
 
