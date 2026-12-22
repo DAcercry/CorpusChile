@@ -3,8 +3,8 @@ class CorpusTopbar extends HTMLElement {
     if (this._mounted) return;
     this._mounted = true;
 
-    // Permite definir base="../" si la página está dentro de una subcarpeta como prueba/
-    const base = this.getAttribute("base") || "";
+    const rawBase = this.getAttribute("base") || "https://corpuschile.cl";
+    const base = rawBase.endsWith("/") ? rawBase : `${rawBase}/`;
 
     this.innerHTML = `
       <header class="topbar">
@@ -19,7 +19,7 @@ class CorpusTopbar extends HTMLElement {
           </form>
         </div>
         <div class="topbar-center">
-          <a class="brand" href="${base || './'}" aria-label="CorpusChile — inicio">
+          <a class="brand" href="${base}" aria-label="CorpusChile — inicio">
             <span class="brand-mark" id="brandMark">
               <img src="${base}img/logo.png" alt="CorpusChile" width="30" height="30" onerror="this.style.display='none'">
             </span>
@@ -35,7 +35,7 @@ class CorpusTopbar extends HTMLElement {
       </header>
 
       <nav class="nav-drawer" id="navMobile" aria-label="Navegación principal">
-        <a href="${base || './'}" aria-current="page">Inicio</a>
+        <a href="${base}" aria-current="page">Inicio</a>
         <a href="${base}explorar/">Explorar</a>
         <a href="${base}actualidad/">Actualidad</a>
         <a href="${base}Colecciones/">Colecciones</a>
@@ -50,7 +50,25 @@ class CorpusTopbar extends HTMLElement {
       </nav>
     `;
 
+    // Estado de scroll para resaltar suavemente la barra al bajar
+    this._onScroll = () => {
+      this.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+
+    // Dispara la animación de entrada en el siguiente frame
+    requestAnimationFrame(() => {
+      this.classList.add("is-ready");
+    });
+
     this.dispatchEvent(new CustomEvent("corpus-topbar-ready", { bubbles: true }));
+  }
+
+  disconnectedCallback() {
+    if (this._onScroll) {
+      window.removeEventListener("scroll", this._onScroll);
+    }
   }
 }
 
