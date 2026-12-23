@@ -40,7 +40,7 @@ class CorpusTopbar extends HTMLElement {
         <a href="${base}actualidad/">Actualidad</a>
         <a href="${base}Colecciones/">Colecciones</a>
         <a href="${base}ministerios/">Ministerios</a>
-        <a href="${base}¿Que_Necesito/">¿Qué necesito?</a>
+        <a href="${base}que_necesito/">¿Qué necesito?</a>
         <a href="${base}buscar/?ambito=tramites">Trámites</a>
         <a href="${base}guia-didactica/">Guía Didáctica</a>
         <a href="${base}buscar/">Buscar</a>
