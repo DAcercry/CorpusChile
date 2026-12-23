@@ -3,111 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Busca trámites y beneficios públicos de Chile. Certificados, bonos, Fonasa y más.">
+  <meta name="description" content="Busca trámites y beneficios públicos de Chile.">
   <title>Trámites y beneficios | CorpusChile</title>
 
-  <!-- Favicons -->
   <link rel="icon" href="/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/img/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 
-  <!-- Open Graph / X -->
   <meta property="og:title" content="Trámites y beneficios | CorpusChile">
-  <meta property="og:description" content="Busca trámites y beneficios públicos de Chile. Certificados, bonos, Fonasa y más.">
+  <meta property="og:description" content="Busca trámites y beneficios públicos de Chile.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://corpuschile.cl">
   <meta name="twitter:card" content="summary">
 
-  <!-- Estilos base -->
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/layout.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/style.css">
 
-  <!-- Scripts base -->
   <script defer src="../js/topbar.js"></script>
   <script defer src="../js/main.js"></script>
   <script defer src="../js/complements.js"></script>
 
   <style>
-    /* Estilos locales del buscador de trámites */
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin: 0 0 1.5rem;
-    }
+    .search-box { display:flex; gap:8px; margin:0 0 1.5rem; }
     .search-box input {
-      flex: 1;
-      font: inherit;
-      font-size: 15px;
-      padding: 12px 14px;
-      border: 1px solid var(--grey-line, #D8DCE3);
-      border-radius: 4px;
-      background: var(--paper-raised, #fff);
-      color: var(--ink, #111827);
+      flex:1; font:inherit; font-size:15px; padding:12px 14px;
+      border:1px solid var(--grey-line,#D8DCE3); border-radius:4px;
+      background:var(--paper-raised,#fff); color:var(--ink,#111827);
     }
     .search-box button {
-      font: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 18px;
-      border: none;
-      border-radius: 4px;
-      background: var(--accent, #003B82);
-      color: #fff;
-      cursor: pointer;
+      font:inherit; font-size:14px; font-weight:600; padding:12px 18px;
+      border:none; border-radius:4px; background:var(--accent,#003B82); color:#fff; cursor:pointer;
     }
-    .search-box button:hover {
-      background: var(--accent-deep, #002A5C);
-    }
-    .tramites-meta {
-      font-size: 13px;
-      color: var(--grey, #6B7280);
-      margin: 0 0 1rem;
-    }
-    .tramite-item {
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--grey-line, #D8DCE3);
-    }
-    .tramite-item:last-child {
-      border-bottom: none;
-    }
+    .search-box button:hover { background:var(--accent-deep,#002A5C); }
+    .tramites-meta { font-size:13px; color:var(--grey,#6B7280); margin:0 0 1rem; }
+    .tramite-item { padding:1rem 0; border-bottom:1px solid var(--grey-line,#D8DCE3); }
+    .tramite-item:last-child { border-bottom:none; }
     .tramite-title {
-      font-family: var(--serif, Georgia, serif);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent, #003B82);
-      display: block;
-      margin-bottom: 4px;
+      font-family:var(--serif,Georgia,serif); font-size:1.05rem; font-weight:600;
+      color:var(--accent,#003B82); display:block; margin-bottom:4px;
     }
-    .tramite-title:hover {
-      color: var(--accent-deep, #002A5C);
+    .tramite-title:hover { color:var(--accent-deep,#002A5C); }
+    .tramite-cat { font-size:12px; color:var(--grey,#6B7280); margin-bottom:6px; }
+    .tramite-snip { font-size:13.5px; color:var(--ink-soft,#374151); line-height:1.55; min-height:1.2em; }
+    .tramites-empty { color:var(--grey,#6B7280); font-family:var(--serif,Georgia,serif); padding:1.5rem 0; }
+    .ver-mas-wrap { margin:1.5rem 0 0; text-align:center; }
+    .ver-mas {
+      font:inherit; font-size:14px; font-weight:600; padding:10px 20px;
+      border:1px solid var(--grey-line,#D8DCE3); border-radius:4px;
+      background:transparent; color:var(--ink,#111827); cursor:pointer;
     }
-    .tramite-cat {
-      font-size: 12px;
-      color: var(--grey, #6B7280);
-      margin-bottom: 6px;
-    }
-    .tramite-snip {
-      font-size: 13.5px;
-      color: var(--ink-soft, #374151);
-      line-height: 1.55;
-    }
-    .tramites-empty {
-      color: var(--grey, #6B7280);
-      font-family: var(--serif, Georgia, serif);
-      padding: 1.5rem 0;
-    }
-    mark {
-      background: #fde68a;
-      color: inherit;
-      padding: 0 2px;
-      border-radius: 2px;
-    }
-    html[data-theme="dark"] mark {
-      background: #5b21b6;
-      color: #fff;
-    }
+    .ver-mas:hover { border-color:var(--accent,#003B82); color:var(--accent,#003B82); }
+    .ver-mas[hidden] { display:none; }
+    mark { background:#fde68a; color:inherit; padding:0 2px; border-radius:2px; }
+    html[data-theme="dark"] mark { background:#5b21b6; color:#fff; }
   </style>
 </head>
 <body>
@@ -115,14 +65,10 @@
   <corpus-topbar></corpus-topbar>
 
   <div class="layout-horizontal">
-    <!-- Rail Izquierdo -->
     <aside class="sec-izquierda" aria-label="Publicidad">
-      <div class="rail-sticky">
-        <div class="ad-placeholder">PUBLICIDAD</div>
-      </div>
+      <div class="rail-sticky"><div class="ad-placeholder">PUBLICIDAD</div></div>
     </aside>
 
-    <!-- Columna Central -->
     <div class="sec-centro">
       <div class="shell" id="shell">
         <main id="contenido">
@@ -130,28 +76,25 @@
             <div class="clock-badge">CorpusChile · Trámites</div>
             <p class="hero-descriptor">Directorio de gestiones y beneficios públicos</p>
             <h1 class="hero-title" id="pageTitle">Trámites y beneficios</h1>
-            <p class="intro">¿Qué trámite quieres hacer hoy? Busca certificados, bonos, prestadores de salud y más.</p>
+            <p class="intro">¿Qué trámite quieres hacer hoy? Busca certificados, licencias, permisos y más.</p>
           </section>
 
           <section class="section-block">
             <form class="search-box" id="searchForm" role="search">
-              <input
-                type="search"
-                id="q"
-                name="q"
-                placeholder="Ej: certificado de antecedentes, bono, Fonasa…"
-                autocomplete="off"
-                aria-label="Buscar trámite"
-              >
+              <input type="search" id="q" name="q"
+                placeholder="Ej: licencia de conducir, taxi, revisión técnica…"
+                autocomplete="off" aria-label="Buscar trámite">
               <button type="submit">Buscar</button>
             </form>
 
             <p class="tramites-meta" id="count" aria-live="polite"></p>
             <div id="list"></div>
+            <div class="ver-mas-wrap">
+              <button type="button" class="ver-mas" id="verMas" hidden>Ver más</button>
+            </div>
           </section>
         </main>
 
-        <!-- Panel de detalle / trazabilidad -->
         <aside class="panel" id="panel" aria-label="Detalle del documento">
           <div id="panelInner">
             <div class="panel-placeholder">Selecciona un documento para consultar sus detalles y su trazabilidad.</div>
@@ -159,7 +102,6 @@
         </aside>
       </div>
 
-      <!-- Pie de página -->
       <footer class="site-footer">
         <div class="footer-inner">
           <strong class="footer-brand">CorpusChile</strong>
@@ -168,76 +110,141 @@
       </footer>
     </div>
 
-    <!-- Rail Derecho -->
     <aside class="sec-derecha" aria-label="Espacio lateral">
       <div class="rail-sticky"></div>
     </aside>
   </div>
 
-  <script src="assets/js/corpus-data.js"></script>
+  <!-- Índice liviano: solo metadatos (sin el texto completo) -->
+  <script src="corpus-index.js"></script>
   <script>
-    const corpus = window.CORPUS || [];
+    const PAGE = 7;
+    const index = window.CORPUS_INDEX || [];
     const listEl = document.getElementById('list');
     const countEl = document.getElementById('count');
     const qEl = document.getElementById('q');
+    const verMasBtn = document.getElementById('verMas');
+
+    let filtered = [];
+    let shown = 0;
+    let currentQuery = '';
 
     function normalizar(s) {
-      return (s || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/\p{Diacritic}/gu, '');
+      return (s || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    }
+
+    function tituloDesdeArchivo(file) {
+      return file
+        .replace(/\.txt$/i, '')
+        .replace(/_\d+$/, '')
+        .replace(/_/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/^\w/, c => c.toUpperCase());
+    }
+
+    function idDesdeArchivo(file) {
+      const m = file.match(/_(\d+)\.txt$/i);
+      return m ? m[1] : null;
+    }
+
+    // Si el índice trae solo strings (nombres de archivo), los normalizamos
+    function itemsFromIndex() {
+      return index.map(entry => {
+        if (typeof entry === 'string') {
+          return {
+            archivo: entry,
+            titulo: tituloDesdeArchivo(entry),
+            id: idDesdeArchivo(entry),
+            categoria: 'Trámites',
+            url: idDesdeArchivo(entry)
+              ? `https://www.chileatiende.gob.cl/fichas/${idDesdeArchivo(entry)}`
+              : '#'
+          };
+        }
+        return entry;
+      });
+    }
+
+    const allItems = itemsFromIndex();
+
+    function buscar(query) {
+      const nq = normalizar(query).trim();
+      if (!nq) return allItems.slice();
+      const tokens = nq.split(/\s+/).filter(Boolean);
+      return allItems.filter(item => {
+        const hay = normalizar((item.titulo || '') + ' ' + (item.categoria || '') + ' ' + (item.archivo || ''));
+        return tokens.every(tok => hay.includes(tok));
+      });
     }
 
     function snippet(texto, query, max = 180) {
-      const t = texto || '';
+      const t = (texto || '').replace(/\s+/g, ' ').trim();
+      if (!t) return '';
       const nq = normalizar(query);
       if (!nq) return t.slice(0, max) + (t.length > max ? '…' : '');
-
       const nt = normalizar(t);
       const i = nt.indexOf(nq);
       if (i < 0) return t.slice(0, max) + (t.length > max ? '…' : '');
-
       const start = Math.max(0, i - 40);
       const end = Math.min(t.length, i + query.length + 120);
       let piece = (start > 0 ? '…' : '') + t.slice(start, end) + (end < t.length ? '…' : '');
-
       const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig');
       return piece.replace(re, '<mark>$1</mark>');
     }
 
-    function buscar(query) {
-      const nq = normalizar(query).trim();
-      if (!nq) return corpus.slice(0, 40);
-
-      const tokens = nq.split(/\s+/).filter(Boolean);
-      return corpus.filter(item => {
-        const haystack = normalizar(
-          (item.titulo || '') + ' ' + (item.categoria || '') + ' ' + (item.texto || '')
-        );
-        return tokens.every(tok => haystack.includes(tok));
-      });
+    async function cargarTexto(item) {
+      if (item._texto != null) return item._texto;
+      try {
+        const res = await fetch(item.archivo);
+        item._texto = res.ok ? (await res.text()).trim() : '';
+      } catch {
+        item._texto = '';
+      }
+      return item._texto;
     }
 
-    function render(query) {
-      const results = buscar(query);
-      countEl.textContent = query.trim()
-        ? `${results.length} resultado${results.length === 1 ? '' : 's'} para “${query.trim()}”`
-        : `${corpus.length} fichas en el corpus`;
+    function updateCount() {
+      countEl.textContent = currentQuery.trim()
+        ? `${filtered.length} resultado${filtered.length === 1 ? '' : 's'} para “${currentQuery.trim()}” · mostrando ${Math.min(shown, filtered.length)}`
+        : `${allItems.length} fichas · mostrando ${Math.min(shown, filtered.length)}`;
+      verMasBtn.hidden = shown >= filtered.length;
+    }
 
-      if (!results.length) {
+    async function appendBatch() {
+      const slice = filtered.slice(shown, shown + PAGE);
+      shown += slice.length;
+
+      const htmlParts = await Promise.all(slice.map(async item => {
+        const texto = await cargarTexto(item);
+        return `
+          <article class="tramite-item">
+            <a class="tramite-title" href="${item.url || '#'}" target="_blank" rel="noopener">
+              ${item.titulo || 'Sin título'}
+            </a>
+            <div class="tramite-cat">${item.categoria || ''}</div>
+            <div class="tramite-snip">${snippet(texto, currentQuery)}</div>
+          </article>`;
+      }));
+
+      listEl.insertAdjacentHTML('beforeend', htmlParts.join(''));
+      updateCount();
+    }
+
+    async function render(query, reset = true) {
+      currentQuery = query;
+      filtered = buscar(query);
+      if (reset) {
+        shown = 0;
+        listEl.innerHTML = '';
+      }
+      if (!filtered.length) {
         listEl.innerHTML = '<p class="tramites-empty">No se encontraron trámites con esa búsqueda.</p>';
+        verMasBtn.hidden = true;
+        countEl.textContent = `0 resultados para “${query.trim()}”`;
         return;
       }
-
-      listEl.innerHTML = results.map(item => `
-        <article class="tramite-item">
-          <a class="tramite-title" href="${item.url || '#'}" target="_blank" rel="noopener">
-            ${item.titulo || 'Sin título'}
-          </a>
-          <div class="tramite-cat">${item.categoria || ''}</div>
-          <div class="tramite-snip">${snippet(item.texto, query)}</div>
-        </article>
-      `).join('');
+      await appendBatch();
     }
 
     document.getElementById('searchForm').addEventListener('submit', e => {
@@ -247,14 +254,15 @@
       if (q) url.searchParams.set('q', q);
       else url.searchParams.delete('q');
       history.replaceState(null, '', url);
-      render(q);
+      render(q, true);
     });
 
-    // Carga inicial desde ?q=
+    verMasBtn.addEventListener('click', () => appendBatch());
+
     const params = new URLSearchParams(location.search);
     const initial = params.get('q') || '';
     qEl.value = initial;
-    render(initial);
+    render(initial, true);
   </script>
 </body>
 </html>
