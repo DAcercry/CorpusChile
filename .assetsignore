@@ -1,0 +1,7 @@
+worker.js
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+.git
+.github
+node_modules
