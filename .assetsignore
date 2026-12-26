@@ -4,4 +4,8 @@ wrangler.toml
 wrangler.json
 .git
 .github
+.wrangler
 node_modules
+EMAILJS_SETUP.md
+README.md
+CNAME
